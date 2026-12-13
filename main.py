@@ -15,6 +15,8 @@ def main() -> None:
     assert LINE.strip() == LINE and "\n" not in LINE
     assert "perkedel" in LINE
     assert "twice" in LINE
+    assert LINE.count("once to") == 2  # set, then shatter
+    assert LINE.endswith("already had four.")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
